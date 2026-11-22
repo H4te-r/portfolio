@@ -36,8 +36,8 @@ export default function Education() {
                 Arellano University, Andres Bonifacio Campus
               </h4>
               <p className="mt-2 text-sm text-muted">
-                Senior High School — Graduated with High Honors (Grade 11 — With
-                Honors)
+                Senior High School — Graduated with High Honors (Grade 12: High
+                Honors; Grade 11: With Honors)
               </p>
             </div>
             <div>

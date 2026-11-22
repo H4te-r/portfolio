@@ -16,8 +16,6 @@ interface SkillNode {
   id: string;
   name: string;
   category: string;
-  percent: number;
-  note?: string;
   x: number;
   y: number;
   radius: number;
@@ -43,64 +41,67 @@ const CATEGORY_META: Record<
     color: string;
     filterId: string;
     shortName: string;
+    nodeRadius: number;
     catX: number;
     catY: number;
     coords: { x: number; y: number }[];
   }
 > = {
-  Languages: {
+  Proficient: {
     color: "#06b6d4", // Cyan
     filterId: "glow-cyan",
-    shortName: "LANG",
-    catX: 270,
-    catY: 240,
-    coords: [
-      { x: 120, y: 160 }, // JavaScript
-      { x: 100, y: 260 }, // PHP
-      { x: 130, y: 360 }, // HTML
-      { x: 210, y: 410 }, // CSS
-      { x: 190, y: 100 }, // Python
-      { x: 300, y: 80 },  // Java
-      { x: 390, y: 90 },  // C#
-      { x: 380, y: 170 }, // C++
-    ],
-  },
-  "Frameworks & Tools": {
-    color: "#a855f7", // Violet
-    filterId: "glow-purple",
-    shortName: "TOOLS",
-    catX: 730,
+    shortName: "PROF",
+    nodeRadius: 24,
+    catX: 750,
     catY: 360,
     coords: [
-      { x: 640, y: 150 }, // React
-      { x: 730, y: 130 }, // Next.js
-      { x: 820, y: 140 }, // Tailwind CSS
-      { x: 890, y: 200 }, // Node.js
-      { x: 930, y: 280 }, // MySQL
-      { x: 940, y: 370 }, // REST APIs
-      { x: 930, y: 460 }, // Git & GitHub
-      { x: 880, y: 540 }, // VS Code
-      { x: 800, y: 590 }, // Figma
-      { x: 710, y: 600 }, // Vercel
-      { x: 620, y: 550 }, // Docker
-      { x: 820, y: 270 }, // Proxmox VE
-      { x: 840, y: 370 }, // Traefik
-      { x: 810, y: 470 }, // Cloudflare
+      { x: 640, y: 90 },  // JavaScript
+      { x: 755, y: 75 },  // PHP
+      { x: 875, y: 95 },  // HTML
+      { x: 595, y: 195 }, // CSS
+      { x: 725, y: 195 }, // Python
+      { x: 895, y: 200 }, // Tailwind CSS
+      { x: 615, y: 300 }, // MySQL
+      { x: 885, y: 305 }, // Git & GitHub
+      { x: 915, y: 420 }, // VS Code
+      { x: 645, y: 495 }, // Figma
+      { x: 845, y: 515 }, // Vercel
+      { x: 595, y: 595 }, // Proxmox VE
+      { x: 735, y: 520 }, // Networking
+      { x: 740, y: 630 }, // Cybersecurity
+      { x: 875, y: 620 }, // Linux Administration
     ],
   },
-  Domains: {
+  "Working knowledge": {
+    color: "#a855f7", // Violet
+    filterId: "glow-purple",
+    shortName: "WORK",
+    nodeRadius: 19,
+    catX: 260,
+    catY: 240,
+    coords: [
+      { x: 155, y: 115 }, // Java
+      { x: 260, y: 80 },  // C#
+      { x: 370, y: 105 }, // C++
+      { x: 95, y: 210 },  // React
+      { x: 105, y: 320 }, // Next.js
+      { x: 395, y: 205 }, // Node.js
+      { x: 195, y: 400 }, // REST APIs
+      { x: 325, y: 380 }, // Docker
+      { x: 405, y: 295 }, // Cloudflare
+      { x: 135, y: 485 }, // Virtualization & Containers
+    ],
+  },
+  Learning: {
     color: "#10b981", // Emerald
     filterId: "glow-emerald",
-    shortName: "DOMAINS",
-    catX: 270,
-    catY: 520,
+    shortName: "LEARN",
+    nodeRadius: 14,
+    catX: 285,
+    catY: 565,
     coords: [
-      { x: 110, y: 490 }, // Networking
-      { x: 120, y: 590 }, // Cybersecurity
-      { x: 210, y: 640 }, // Network Security
-      { x: 320, y: 640 }, // Cloud Computing
-      { x: 400, y: 580 }, // Linux Administration
-      { x: 410, y: 490 }, // Virtualization & Containers
+      { x: 165, y: 625 }, // Network Security
+      { x: 405, y: 625 }, // Cloud Computing
     ],
   },
 };
@@ -135,7 +136,7 @@ export default function Skills() {
     const center = {
       id: "center",
       name: "Jess Patrick",
-      title: "Software Developer | Networking & Security",
+      title: "IT Student | Networking, Security & Web Development",
       x: CENTER_X,
       y: CENTER_Y,
       radius: 42,
@@ -149,6 +150,7 @@ export default function Skills() {
         color: "#06b6d4",
         filterId: "glow-cyan",
         shortName: group.category.substring(0, 4).toUpperCase(),
+        nodeRadius: 19,
         catX: 250,
         catY: 250,
         coords: [],
@@ -160,18 +162,13 @@ export default function Skills() {
           y: meta.catY + Math.sin((idx / group.skills.length) * Math.PI * 2) * 160,
         };
 
-        // Node radius scales with proficiency percentage (from ~14px to ~28px)
-        const radius = 14 + (skill.percent / 100) * 14;
-
         const node: SkillNode = {
           id: `skill::${group.category}::${skill.name}`,
           name: skill.name,
           category: group.category,
-          percent: skill.percent,
-          note: skill.tooltip,
           x: coord.x,
           y: coord.y,
-          radius,
+          radius: meta.nodeRadius,
           color: meta.color,
           filterId: meta.filterId,
         };
@@ -604,17 +601,15 @@ export default function Skills() {
                       }}
                     />
 
-                    {/* Percentage label inside node */}
-                    <text
-                      x={skill.x}
-                      y={skill.y + (skill.radius >= 20 ? 4 : 3)}
-                      textAnchor="middle"
-                      className="font-mono font-bold select-none pointer-events-none"
+                    {/* Inner node core dot */}
+                    <circle
+                      cx={skill.x}
+                      cy={skill.y}
+                      r={isHovered ? 4 : 2.5}
                       fill={skill.color}
-                      fontSize={skill.radius >= 22 ? 11 : skill.radius >= 17 ? 9 : 8}
-                    >
-                      {skill.percent}%
-                    </text>
+                      opacity={isHovered ? 1 : 0.75}
+                      className="pointer-events-none"
+                    />
 
                     {/* Skill Name Label underneath */}
                     <text
@@ -802,7 +797,7 @@ export default function Skills() {
           {/* ── Hover Tooltip (Dynamically positioned & flipped) ── */}
           {activeSkill && tooltipPos && (
             <div
-              className="pointer-events-none absolute z-30 rounded-xl border bg-background-card/95 p-3.5 shadow-2xl backdrop-blur-md transition-all duration-150 min-w-[210px] max-w-[280px]"
+              className="pointer-events-none absolute z-30 rounded-xl border bg-background-card/95 px-3.5 py-2.5 shadow-2xl backdrop-blur-md transition-all duration-150"
               style={{
                 left: `${tooltipPos.x}px`,
                 top: `${tooltipPos.y}px`,
@@ -811,44 +806,19 @@ export default function Skills() {
                 boxShadow: `0 0 25px ${activeSkill.color}35`,
               }}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider"
-                  style={{
-                    backgroundColor: `${activeSkill.color}20`,
-                    color: activeSkill.color,
-                  }}
-                >
-                  {activeSkill.category}
-                </span>
-                <span
-                  className="font-mono text-xs font-bold"
-                  style={{ color: activeSkill.color }}
-                >
-                  {activeSkill.percent}%
-                </span>
-              </div>
+              <span
+                className="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
+                style={{
+                  backgroundColor: `${activeSkill.color}20`,
+                  color: activeSkill.color,
+                }}
+              >
+                {activeSkill.category}
+              </span>
 
               <h4 className="mt-1.5 font-[family-name:var(--font-space-grotesk)] text-sm font-bold text-foreground">
                 {activeSkill.name}
               </h4>
-
-              {/* Progress bar */}
-              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-border">
-                <div
-                  className="h-full rounded-full transition-all duration-300"
-                  style={{
-                    width: `${activeSkill.percent}%`,
-                    backgroundColor: activeSkill.color,
-                  }}
-                />
-              </div>
-
-              {activeSkill.note && (
-                <p className="mt-2 text-xs leading-relaxed text-muted">
-                  {activeSkill.note}
-                </p>
-              )}
             </div>
           )}
 
@@ -864,10 +834,10 @@ export default function Skills() {
                   style={{ backgroundColor: activeCategoryNode.color }}
                 />
                 <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-bold text-foreground">
-                  {activeCategoryNode.name} Cluster
+                  {activeCategoryNode.name}
                 </span>
                 <span className="text-xs text-muted font-mono">
-                  ({activeCategoryNode.skills.length} technologies)
+                  ({activeCategoryNode.skills.length} skills)
                 </span>
               </div>
             </div>
@@ -882,43 +852,19 @@ export default function Skills() {
             className="rounded-2xl border bg-background-card p-4 shadow-xl"
             style={{ borderColor: activeSkill.color }}
           >
-            <div className="flex items-center justify-between">
-              <span
-                className="rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider"
-                style={{
-                  backgroundColor: `${activeSkill.color}20`,
-                  color: activeSkill.color,
-                }}
-              >
-                {activeSkill.category}
-              </span>
-              <span
-                className="font-mono text-sm font-bold"
-                style={{ color: activeSkill.color }}
-              >
-                {activeSkill.percent}%
-              </span>
-            </div>
+            <span
+              className="inline-block rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider"
+              style={{
+                backgroundColor: `${activeSkill.color}20`,
+                color: activeSkill.color,
+              }}
+            >
+              {activeSkill.category}
+            </span>
 
             <h4 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-base font-bold text-foreground">
               {activeSkill.name}
             </h4>
-
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-border">
-              <div
-                className="h-full rounded-full transition-all duration-300"
-                style={{
-                  width: `${activeSkill.percent}%`,
-                  backgroundColor: activeSkill.color,
-                }}
-              />
-            </div>
-
-            {activeSkill.note && (
-              <p className="mt-2 text-xs leading-relaxed text-muted">
-                {activeSkill.note}
-              </p>
-            )}
 
             <button
               type="button"

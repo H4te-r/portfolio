@@ -5,7 +5,7 @@ import Image from "next/image";
 import SectionWrapper from "./SectionWrapper";
 import { GlowCard } from "./MotionEffects";
 import Reveal, { SectionIcon } from "./Reveal";
-import { HiChevronLeft, HiChevronRight } from "react-icons/hi";
+import { HiChevronLeft, HiChevronRight, HiExternalLink } from "react-icons/hi";
 
 interface Certification {
   name: string;
@@ -14,6 +14,7 @@ interface Certification {
   description: string;
   image: string;
   issueNote: string;
+  verifyUrl?: string;
 }
 
 const certifications: Certification[] = [
@@ -46,12 +47,22 @@ const certifications: Certification[] = [
   },
   {
     name: "C++ Programming 1",
-    issuer: "CodeChum",
+    issuer: "CodeChum (University of the East)",
     date: "Sept. 2026",
     description:
       "Covers foundational C++ programming concepts, logic, and problem-solving in CCS 2102",
     image: "/certs/codechumCertificate.jpg",
-    issueNote: "Issued by CodeChum · Sept. 2026",
+    issueNote: "Issued by CodeChum (University of the East) · Sept. 2026",
+    verifyUrl: "https://ue.codechum.com/certificates/30054",
+  },
+  {
+    name: "Google AI Training Workshop",
+    issuer: "Google AI Training Workshop (Manila)",
+    date: "Sept. 2026",
+    description:
+      "Completed the Google Workspace Google AI Training Workshop held in Manila on September 17, 2026",
+    image: "/certs/google-ai.png",
+    issueNote: "Issued by Google AI Training Workshop (Manila) · Sept. 2026",
   },
 ];
 
@@ -304,9 +315,16 @@ export default function Certifications() {
                 className="cert-card-item"
               >
                 <GlowCard className="h-full w-full">
-                  <button
-                    type="button"
+                  <div
+                    role="button"
+                    tabIndex={0}
                     onClick={() => handleCardClick(cert.name)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleCardClick(cert.name);
+                      }
+                    }}
                     className="group flex h-full min-h-[360px] w-full cursor-pointer flex-col justify-between rounded-2xl border border-border p-5 text-left theme-surface glow-border transition-all duration-200 hover:scale-[1.015] bg-background-card"
                     aria-label={`View ${cert.name} certificate`}
                   >
@@ -348,12 +366,27 @@ export default function Certifications() {
 
                       <div className="mt-4 flex items-center justify-between border-t border-border/40 pt-3 text-xs text-accent">
                         <span className="font-medium">View certificate</span>
-                        <span className="transition-transform duration-200 group-hover:translate-x-1">
-                          →
-                        </span>
+                        <div className="flex items-center gap-3">
+                          {cert.verifyUrl && (
+                            <a
+                              href={cert.verifyUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              onKeyDown={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-accent transition-colors hover:border-accent hover:bg-accent/20"
+                            >
+                              Verify
+                              <HiExternalLink size={12} />
+                            </a>
+                          )}
+                          <span className="transition-transform duration-200 group-hover:translate-x-1">
+                            →
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </button>
+                  </div>
                 </GlowCard>
               </div>
             ))}

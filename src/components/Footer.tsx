@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="theme-surface relative z-[1] border-t border-border px-6 py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 sm:flex-row sm:justify-between">
         <p className="text-sm text-muted">
-          &copy; {new Date().getFullYear()} Jess Patrick R. Paguel. Built with
+          &copy; {new Date().getFullYear()}{" "}Jess Patrick R. Paguel. Built with
           Next.js &amp; shipped from the Philippines.
         </p>
         <div className="flex gap-5">

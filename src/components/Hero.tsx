@@ -42,15 +42,16 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl"
         >
-          An IT student from the Philippines who builds software that actually
-          ships. Currently focused on web development and real-world systems.
+          IT student from the Philippines with Certiport certifications in
+          Networking and Cybersecurity, a self-hosted Proxmox home lab, and
+          full-stack web projects. Open to OJT starting January 2027.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.45 }}
-          className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center"
+          className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center"
         >
           <Magnetic>
             <a
@@ -61,14 +62,19 @@ export default function Hero() {
               View My Work
             </a>
           </Magnetic>
-          <Magnetic>
-            <a
-              href="#contact"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-border px-8 text-sm font-medium text-muted transition-all hover:border-accent/50 hover:text-foreground"
-            >
-              Get in Touch
-            </a>
-          </Magnetic>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Magnetic>
+              <a
+                href="#contact"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-border px-8 text-sm font-medium text-muted transition-all hover:border-accent/50 hover:text-foreground"
+              >
+                Get in Touch
+              </a>
+            </Magnetic>
+            <span className="inline-flex items-center rounded-full border border-accent/50 bg-accent/15 px-4 py-1.5 text-xs font-medium text-accent shadow-[0_0_12px_var(--accent-glow)]">
+              Open to OJT, Jan 2027
+            </span>
+          </div>
         </motion.div>
       </div>
     </section>

@@ -75,30 +75,30 @@ export const projects: Project[] = [
   {
     title: "Homelab — Self-Hosted Infrastructure",
     description:
-      "Built a home server running Proxmox VE as a Type-1 hypervisor, hosting network-wide ad blocking via AdGuard Home (LXC container) and a self-hosted portfolio deployment platform via Coolify (VM) — publicly accessible through Cloudflare Tunnel with automated HTTPS.",
+      "Proxmox VE home server hosting a VM for Coolify (runs this portfolio in Docker) and an LXC container for AdGuard Home DNS filtering. Published through Cloudflare Tunnel without opening inbound ports. The admin dashboard is protected by Cloudflare Access, a passkey and 2FA. Remote admin access over Tailscale.",
     techStack: [
       "Proxmox VE",
-      "Linux",
-      "Docker",
-      "Cloudflare Tunnel",
-      "Traefik",
       "Coolify",
+      "Docker",
       "AdGuard Home",
+      "Cloudflare Tunnel",
+      "Cloudflare Access",
+      "Tailscale",
     ],
     sourceNote: "Infrastructure — no source repo",
     screenshots: [
       {
-        src: "/screenshots/homelab/architecture.jpg",
-        alt: "Homelab architecture diagram showing Proxmox server, AdGuard Home, Coolify, Cloudflare Tunnel, and connected devices",
+        src: "/screenshots/homelab/proxmox-dashboard.png",
+        alt: "Proxmox VE dashboard showing an AdGuard LXC container and a Coolify VM",
       },
     ],
     caseStudy: {
       problem:
         "Needed a way to self-host services at home — ad blocking for the entire network and a deployment platform for personal projects — without exposing the home network to the internet.",
       built:
-        "A Proxmox-based hypervisor running a Debian LXC container (AdGuard Home for DNS-level ad blocking) and an Ubuntu VM (Coolify as a self-hosted PaaS). Configured Cloudflare Tunnel for secure public access, Traefik for reverse proxy routing, and Let's Encrypt for automated HTTPS. Diagnosed and resolved DNS, networking, and reverse proxy misconfigurations along the way.",
+        "A Proxmox VE hypervisor running a Debian 12 LXC container (AdGuard Home for DNS-level ad blocking) and an Ubuntu 26.04 LTS VM (Coolify as a self-hosted PaaS that runs this portfolio in Docker). Configured Cloudflare Tunnel for secure public access with HTTPS through Cloudflare. The Coolify admin dashboard sits behind Cloudflare Access (email one-time PIN), with a passkey and 2FA on the Coolify login. Tailscale provides remote admin access.",
       outcome:
-        "All home devices get network-wide ad blocking, and jesspaguel.tech is live — fully self-hosted with zero port forwarding and automated TLS certificates.",
+        "My router hands out AdGuard Home as the DNS server, so every device on the home network gets ad blocking automatically, and jesspaguel.tech is live — fully self-hosted with zero port forwarding and HTTPS through Cloudflare. I also learned that a single DNS server is a single point of failure: when the server was unplugged, devices using the router's DNS lost internet, while devices with a manually set DNS kept working.",
     },
   },
 ];

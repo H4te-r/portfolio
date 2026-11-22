@@ -50,7 +50,7 @@ export default function About() {
             certifications in Networking, Cybersecurity, and C++ Programming, and
             I&apos;m interested in building systems with security best practices in
             mind. Right now I&apos;m looking for internship opportunities where
-            I can ship code, solve problems, and keep growing as a developer.
+            I can support systems, solve problems, and keep growing in IT.
           </p>
         </Reveal>
       </div>
