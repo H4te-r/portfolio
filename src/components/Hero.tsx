@@ -43,8 +43,9 @@ export default function Hero() {
           className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl"
         >
           IT student from the Philippines with Certiport certifications in
-          Networking and Cybersecurity, a self-hosted Proxmox home lab, and
-          full-stack web projects. Open to OJT starting January 2027.
+          Networking, Cybersecurity, and Network Security, a self-hosted Proxmox
+          home lab, and full-stack web projects. Open to OJT starting January
+          2027.
         </motion.p>
 
         <motion.div

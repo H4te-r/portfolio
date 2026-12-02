@@ -19,6 +19,17 @@ interface Certification {
 
 const certifications: Certification[] = [
   {
+    name: "Network Security",
+    issuer: "Certiport",
+    date: "Nov. 2026",
+    description:
+      "Covers defense in depth, operating system security, network device security, and secure computing",
+    image: "/certs/network-security.png",
+    issueNote: "Issued by Certiport · November 2026",
+    verifyUrl:
+      "https://www.certiport.com/portal/Pages/PrintTranscriptInfo.aspx?action=Cert&id=465&cvid=viKYiTnwx+taw0UMenni4A==",
+  },
+  {
     name: "Networking",
     issuer: "Certiport",
     date: "April 2026",

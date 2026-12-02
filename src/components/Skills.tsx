@@ -70,6 +70,7 @@ const CATEGORY_META: Record<
       { x: 735, y: 520 }, // Networking
       { x: 740, y: 630 }, // Cybersecurity
       { x: 875, y: 620 }, // Linux Administration
+      { x: 540, y: 485 }, // Network Security
     ],
   },
   "Working knowledge": {
@@ -100,7 +101,6 @@ const CATEGORY_META: Record<
     catX: 285,
     catY: 565,
     coords: [
-      { x: 165, y: 625 }, // Network Security
       { x: 405, y: 625 }, // Cloud Computing
     ],
   },

@@ -28,6 +28,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Networking" },
       { name: "Cybersecurity" },
       { name: "Linux Administration" },
+      { name: "Network Security" },
     ],
   },
   {
@@ -48,7 +49,6 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "Learning",
     skills: [
-      { name: "Network Security" },
       { name: "Cloud Computing" },
     ],
   },
